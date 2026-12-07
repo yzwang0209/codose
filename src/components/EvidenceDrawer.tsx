@@ -154,7 +154,7 @@ function FindingDetail({
                   {windowAudit.verdict === 'conservative'
                     ? '——窗口短于该时点，属保守估计'
                     : windowAudit.verdict === 'tight'
-                      ? '——窗口长于该时点，需复核'
+                      ? '——窗口长于该时点，设置偏宽'
                       : ''}
                 </small>
               ) : null}
