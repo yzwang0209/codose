@@ -1,0 +1,372 @@
+/* ================= 功能模块样式：首次引导 / 华法林剂量 / 错误边界 ================= */
+/* ---------- 首次启动引导 ---------- */
+
+.tour__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(27, 36, 32, 0.42);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--t-slow) var(--ease);
+}
+
+.tour {
+  position: fixed;
+  z-index: 66;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: tour-in var(--t-slow) var(--ease);
+}
+
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+}
+
+.tour__media {
+  flex: none;
+  /* 1:1：截图本身就是方形的取景窗口，这个比例裁切不会切掉高亮区域 */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--sunken);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tour__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.tour__content {
+  padding: var(--s4) var(--s5) var(--s3);
+  overflow-y: auto;
+}
+
+.tour__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+
+.tour__count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tour__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.tour__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+  transition: width var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.tour__dots i[data-on='true'] {
+  width: 18px;
+  background: var(--primary);
+}
+
+.tour__title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.tour__body {
+  margin-top: 6px;
+  font-size: var(--fs-note);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.tour__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5) var(--s4);
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  flex-wrap: wrap;
+}
+
+.tour__nav {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  .tour {
+    width: calc(100vw - 24px);
+    border-radius: var(--r-card);
+  }
+
+  .tour__title {
+    font-size: 17px;
+  }
+
+  .tour__media {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .tour__media {
+    display: none;
+  }
+
+  .tour__content {
+    padding-top: var(--s5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour,
+  .tour__scrim {
+    animation: none;
+  }
+}
+
+@media print {
+  .tour,
+  .tour__scrim {
+    display: none !important;
+  }
+}
+
+.tour__media[data-plain='true'] {
+  background: var(--primary-soft);
+}
+
+.tour__glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--primary);
+}
+
+/* ---------- 华法林 IWPC 剂量参考 ---------- */
+
+.iwpc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: var(--s3);
+}
+
+.iwpc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.iwpc-field input,
+.iwpc-field select {
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.iwpc-field input:focus,
+.iwpc-field select:focus {
+  outline: 2px solid var(--primary-soft);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+.iwpc-check {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.iwpc-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+
+.iwpc-out {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.iwpc-out__main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.iwpc-out__main strong {
+  font-family: var(--font-mono);
+  font-size: 27px;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.iwpc-out__main span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.iwpc-out__main em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.iwpc-out__diff {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.iwpc-out__diff[data-warn='true'] {
+  color: var(--alert);
+}
+
+.iwpc-note {
+  margin: var(--s2) 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 899px) {
+  .iwpc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .iwpc-check {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .iwpc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .iwpc-check {
+    grid-column: span 1;
+  }
+}
+
+/* ---------- 顶层错误边界 ---------- */
+
+.crash {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s6);
+  background: var(--paper);
+}
+
+.crash__card {
+  width: min(520px, 100%);
+  padding: var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.crash__badge {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--alert-soft);
+  color: var(--alert);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin-bottom: var(--s3);
+}
+
+.crash__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.crash__body {
+  margin-top: 6px;
+  font-size: var(--fs-note);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.crash__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--s4);
+}
+
+.crash__detail {
+  margin-top: var(--s4);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.crash__detail summary {
+  cursor: pointer;
+}
+
+.crash__detail pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

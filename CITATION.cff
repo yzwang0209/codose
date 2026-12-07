@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you reference this project, please cite it as below."
+title: "同服 CoDose：餐药冲突检查器"
+abstract: "把当日饮食与在服药物放在同一条时间轴上，用剂量阈值与时间窗给出可解释的餐药冲突提示；包含一室药代动力学窗口审计与 IWPC 华法林剂量参考。"
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/yzwang0209/codose"
+url: "https://yzwang0209.github.io/codose/"
+keywords:
+  - drug-food interaction
+  - clinical decision support
+  - vitamin K
+  - warfarin
+  - pharmacogenomics
+authors:
+  - family-names: "Wang"
+    given-names: "Yongzhen"
+    alias: "yzwang0209"
