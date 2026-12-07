@@ -67,14 +67,18 @@
 | 氯沙坦 | Cozaar PI | Warnings（高钾） |
 | 阿司匹林 | FDA 标签 | Warnings（酒精与消化道出血） |
 | 碳酸锂 | Lithobid PI | Warnings（钠摄入变化） |
-| 奥美拉唑 | Prilosec PI | Warnings（B12、铁、低镁） |
-| 碳酸钙 | FDA OTC 标签 | Drug Interactions（降低铁吸收） |
-| 硫酸亚铁 | FDA 标签 | Drug Interactions（钙、茶、咖啡） |
+| 奥美拉唑 | Prilosec PI | Warnings 明载 B12 与低镁，**未明载铁**；铁一条为机制推断（胃酸减少 → 二价铁吸收下降） |
+| 碳酸钙 | **营养学文献**（Hallberg 1991） | FDA OTC 钙标签无铁段；钙抑制非血红素铁吸收的依据来自营养学文献 |
+| 硫酸亚铁 | **营养学文献**（Hallberg 1991） | 本次核对的标签无钙段；钙与铁竞争吸收的依据来自营养学文献 |
 | 对乙酰氨基酚 | 泰诺林说明书 | Warnings（服药期间不得饮酒、每日最大剂量） |
 | 甲硝唑 | 甲硝唑片说明书 | Warnings（用药期间及停药后 3 天内禁酒） |
 | 头孢呋辛酯 | 西力欣说明书 | Warnings（用药期间及停药后一周内避免饮酒） |
 | 布洛芬 | Advil / 布洛芬说明书 | Warnings（避免与酒精同服） |
 | 氨氯地平 | FDA Norvasc 标签 7.3 / EU SmPC 4.5 | 结论不一致：FDA「240 mL 西柚汁无显著影响」，EU「因 CYP3A4 多态性不推荐」 |
+| 硝苯地平 | Procardia / Adalat 标签 · Other Interactions | 西柚汁使 AUC 与 Cmax 约翻倍、半衰期不变，原文明确 Avoid ingestion of grapefruit |
+| 维拉帕米 | Calan PI · Drug Interactions | Grapefruit juice may increase plasma levels；另 Alcohol 升高血醇浓度并延长作用 |
+| 格列本脲 | DiaBeta PI · Warnings | 饮酒是低血糖诱因之一，老年人症状不典型 |
+| 格列美脲 | Amaryl PI · 7.1 | 急性与慢性饮酒均可强化或削弱降糖作用，方向不可预测 |
 
 说明书原文属于公有领域（美国政府出版物），可引用原句；商品名仅作识别，不构成推荐。
 

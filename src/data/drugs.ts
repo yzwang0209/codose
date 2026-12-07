@@ -1,5 +1,5 @@
 /**
- * 药物库：29 种，按药理分类排列。
+ * 药物库：33 种，按药理分类排列。
  *
  * 说明
  * - 药名用通用名，brand 与 aliases 仅为「认得出」服务，不构成推荐。
@@ -315,6 +315,44 @@ export const DRUGS: Drug[] = [
     ],
   },
   {
+    id: 'glyburide',
+    name: '格列本脲',
+    aliases: ['优降糖', '格列赫素', 'DiaBeta', 'Micronase'],
+    class: '第二代磺脲类降糖药',
+    halfLifeHours: 10,
+    tmaxHours: 4,
+    notes:
+      '降糖作用强、半衰期长，是低血糖风险较高的磺脲类。说明书把「饮酒」直接列为低血糖的诱因之一，且老年人的低血糖症状不易识别。',
+    dietFlags: ['酒精', '低血糖'],
+    sources: [
+      {
+        kind: 'label',
+        title: 'DiaBeta / 格列本脲标签 · Warnings',
+        detail:
+          'Hypoglycemia is more likely to occur when caloric intake is deficient, after severe or prolonged exercise, when alcohol is ingested, or when more than one glucose-lowering drug is used.',
+      },
+    ],
+  },
+  {
+    id: 'glimepiride',
+    name: '格列美脲',
+    aliases: ['亚莫利', '万苏平', 'Amaryl'],
+    class: '第三代磺脲类降糖药',
+    halfLifeHours: 7,
+    tmaxHours: 2.5,
+    notes:
+      '每日一次的磺脲类。说明书对酒精的表述比格列本脲更谨慎：急性和慢性饮酒都可能强化或削弱降糖作用，方向不可预测，所以不能靠「少喝一点」来规避。',
+    dietFlags: ['酒精', '低血糖'],
+    sources: [
+      {
+        kind: 'label',
+        title: 'Amaryl（格列美脲）标签 · 7.1',
+        detail:
+          'Both acute and chronic alcohol intake may potentiate or weaken the glucose-lowering action of glimepiride in an unpredictable fashion.',
+      },
+    ],
+  },
+  {
     id: 'spironolactone',
     name: '螺内酯',
     aliases: ['安体舒通', '螺内酯片', 'Aldactone'],
@@ -533,6 +571,44 @@ export const DRUGS: Drug[] = [
         kind: 'literature',
         title: 'Bailey DG et al. Grapefruit-medication interactions. CMAJ. 2013',
         detail: '二氢吡啶类 CCB 中非洛地平等对西柚更敏感；氨氯地平的临床证据较弱，不能与辛伐他汀同级处理。',
+      },
+    ],
+  },
+  {
+    id: 'nifedipine',
+    name: '硝苯地平',
+    aliases: ['拜新同', '心痛定', '圣通平', 'Adalat', 'Procardia'],
+    class: '二氢吡啶类钙通道阻滞剂',
+    halfLifeHours: 2,
+    tmaxHours: 1,
+    notes:
+      '速释片半衰期约 2 小时，控释片（拜新同）表观半衰期更长。说明书明确写「避免与西柚汁同服」：同服可使 AUC 与峰浓度约翻倍，机制是小肠 CYP3A4 首过代谢被抑制。',
+    dietFlags: ['西柚/柚子', 'CYP3A4'],
+    sources: [
+      {
+        kind: 'label',
+        title: 'Procardia / Adalat 标签 · Other Interactions: Grapefruit Juice',
+        detail:
+          'Coadministration of nifedipine with grapefruit juice resulted in approximately a doubling in nifedipine AUC and Cmax with no change in half-life. Avoid ingestion of grapefruit and grapefruit juice.',
+      },
+    ],
+  },
+  {
+    id: 'verapamil',
+    name: '维拉帕米',
+    aliases: ['异搏定', '盐酸维拉帕米', 'Isoptin', 'Calan'],
+    class: '非二氢吡啶类钙通道阻滞剂',
+    halfLifeHours: 5,
+    tmaxHours: 1.5,
+    notes:
+      '与硝苯地平不同，维拉帕米同时作用于心脏传导系统，因此低血压与心动过缓的风险更值得注意。说明书有两条与饮食相关：西柚汁升高其血药浓度；它又会升高血中酒精浓度并延长酒精作用。',
+    dietFlags: ['西柚/柚子', '酒精', 'CYP3A4'],
+    sources: [
+      {
+        kind: 'label',
+        title: 'Calan（盐酸维拉帕米）标签 · Drug Interactions',
+        detail:
+          'Grapefruit juice may increase plasma levels of verapamil. Alcohol: Verapamil may increase blood alcohol concentrations and prolong its effects.',
       },
     ],
   },

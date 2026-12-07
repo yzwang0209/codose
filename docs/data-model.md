@@ -8,10 +8,10 @@
 Product（商品药 · 18→19 个）   药盒上印的名字，如「感冒灵颗粒」
    │  ingredients[]
    ▼
-Drug（药理实体 · 29 种）        通用名/成分名，如「对乙酰氨基酚」
+Drug（药理实体 · 33 种）        通用名/成分名，如「对乙酰氨基酚」
    │  被 rules 引用
    ▼
-Rule（规则 · 35 条）            成分 × 食物/营养素的交互
+Rule（规则 · 40 条）            成分 × 食物/营养素的交互
 ```
 
 **为什么要分成三层**：用户手里拿的是药盒（Product），系统判断靠的是成分（Drug），中间那一步「翻译」如果缺失，后面算得再准也没有输入。把 Product 塞进 `Drug.aliases` 会丢掉「一个商品含几种成分」的事实，也无法表达「藿香正气水自带酒精」这类不属于任何单一成分的属性。
@@ -81,7 +81,7 @@ interface Food {
 
 合计 **67 项**。`docs/coverage.csv` 的矩阵由 `scripts/coverage.ts` 生成，列数即食物数。
 
-## 2. Drug（29 种）
+## 2. Drug（33 种）
 
 ```ts
 interface Drug {
@@ -117,7 +117,7 @@ interface Drug {
 | 头孢呋辛酯 | 「头孢配酒」是全民认知，不加说不过去 |
 | 氨氯地平 | 最常用的降压药之一，CYP3A4 × 西柚交互明确 |
 
-## 3. Product（19 种）
+## 3. Product（25 种）
 
 ```ts
 interface Product {
@@ -156,7 +156,7 @@ type ProductIngredient =
 
 `productsContaining(drugId)` 返回含某成分的全部商品，用于药详情页的「含此成分的常见药」。这是为「知道成分、不知道药名」的用户准备的入口——例如查到「对乙酰氨基酚」，能看到感冒灵、泰诺林、白加黑、维 C 银翘片等 8 种常见药。
 
-## 4. Rule（35 条）
+## 4. Rule（40 条）
 
 ```ts
 interface Rule {

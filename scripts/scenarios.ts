@@ -158,6 +158,20 @@ const SCENARIOS: Scenario[] = [
     regimens: [reg('amlodipine', ['18:00'], 5)],
     expect: '记录，1.00 分；FDA 标签与 EU SmPC 结论相抵，按「取低」原则降为 1 级',
   },
+  {
+    no: 18,
+    title: '格列本脲 18:00 + 晚餐 200g 红酒',
+    meals: [meal([['wine', 200]], '19:00')],
+    regimens: [reg('glyburide', ['18:00'], 2.5)],
+    expect: '注意，2.00 分；200g 红酒约 21g 酒精，超 15g 阈值，E 1.40',
+  },
+  {
+    no: 19,
+    title: '维拉帕米 18:00 + 晚餐 150g 西柚 + 200g 红酒',
+    meals: [meal([['grapefruit', 150], ['wine', 200]], '19:00')],
+    regimens: [reg('verapamil', ['18:00'], 40)],
+    expect: '两张卡：西柚（CYP3A4）与酒精（血醇升高）各一条，均 2.00 分',
+  },
 ]
 
 const lines: string[] = []

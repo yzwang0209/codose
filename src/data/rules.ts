@@ -1,5 +1,5 @@
 /**
- * 规则库：35 条，覆盖全部 29 种药物成分。
+ * 规则库：40 条，覆盖全部 33 种药物成分。
  *
  * 收录标准
  * - 每条必须有说明书或同行评议文献作为 source，没有例外；
@@ -441,8 +441,9 @@ export const RULES: Rule[] = [
     mechanism:
       '膳食铁需在胃酸环境中由三价还原为二价才能被吸收；PPI 使胃内 pH 升高，非血红素铁吸收明显下降，长期使用可致缺铁。',
     advice: '长期服用抑酸药的人，把红肉、动物肝脏与维生素 C 丰富的果蔬安排在同一餐，帮助铁吸收。',
-    evidence: 'label',
-    source: 'Prilosec（奥美拉唑）说明书 · 长期使用影响铁与 B12 吸收',
+    evidence: 'literature',
+    source:
+      '机制推断：PPI 升高胃内 pH，非血红素铁需酸性环境还原后吸收（说明书明载 B12 与低镁，未明载铁）',
   },
   {
     id: 'calcium-carbonate-iron',
@@ -454,8 +455,8 @@ export const RULES: Rule[] = [
     severity: 1,
     mechanism: '钙与铁在肠道共用 DMT1 转运通道，钙剂会竞争性抑制膳食铁吸收，单次剂量越大越明显。',
     advice: '钙片与含铁丰富的餐次错开 2 小时；补铁期间钙片放在晚上，铁餐放在中午。',
-    evidence: 'label',
-    source: '碳酸钙 FDA OTC 标签 · 钙降低铁吸收',
+    evidence: 'literature',
+    source: 'Hallberg L et al. Am J Clin Nutr. 1991 · 钙抑制非血红素铁吸收（营养学文献，非药品说明书）',
   },
   {
     id: 'ferrous-sulfate-calcium',
@@ -465,10 +466,11 @@ export const RULES: Rule[] = [
     target: { kind: 'nutrient', nutrient: 'calcium_mg', threshold: 100, unit: 'mg' },
     windowHours: 4,
     severity: 2,
-    mechanism: '同餐的钙（牛奶、豆腐、钙片）可显著降低铁剂吸收，200mg 钙即可使铁吸收下降约 30%。',
+    mechanism:
+      '同餐的钙（牛奶、豆腐、钙片）与铁共用 DMT1 转运通道，钙量越大抑制越明显；一餐 200–300 mg 钙可让非血红素铁吸收下降三成上下。',
     advice: '铁剂用温水送服，前后 2 小时不喝牛奶；配一小杯橙汁或一片维生素 C 能提高吸收。',
-    evidence: 'label',
-    source: '硫酸亚铁 FDA 标签 · 钙剂减少铁吸收',
+    evidence: 'literature',
+    source: 'Hallberg L et al. Am J Clin Nutr. 1991 · 钙与铁竞争吸收（营养学文献，非药品说明书）',
   },
 
   /* ---------------- 常见药识别层补齐的 5 条 ----------------
@@ -552,6 +554,88 @@ export const RULES: Rule[] = [
     evidence: 'label',
     source:
       'FDA Norvasc 标签 7.3（240 mL 西柚汁对氨氯地平 PK 无显著影响）；EU SmPC 4.5（因 CYP3A4 多态性不推荐同服）',
+  },
+
+  /* ---------------- 降压与降糖的三类常见药 ----------------
+   * 这一批补的是家庭药箱里出现频率高、却容易被「不影响吃饭」误判的两类：
+   * 二氢吡啶类 CCB 与磺脲类降糖药。每条都有说明书原文，见 docs/rules.md §6。
+   */
+
+  {
+    id: 'nifedipine-grapefruit',
+    drugId: 'nifedipine',
+    driving: 'inhibitor',
+    topic: '西柚（CYP3A4）',
+    target: { kind: 'food', foodIds: ['grapefruit', 'grapefruit-juice'] },
+    windowHours: 4,
+    severity: 2,
+    mechanism:
+      '硝苯地平首过代谢由肠道 CYP3A4 完成。同服西柚汁时 AUC 与峰浓度约翻倍、半衰期不变，说明是吸收端被放大而不是清除变慢。表现为血压偏低、头晕、面部潮红、反射性心率加快、下肢水肿。',
+    advice:
+      '说明书原文就是「避免同服」。降压药期间用橙子、苹果替代西柚；已经吃了的话，起身放慢动作，当天多测一次血压。',
+    evidence: 'label',
+    source:
+      'Procardia / Adalat 标签 · Grapefruit Juice: AUC 与 Cmax 约翻倍，明确 Avoid ingestion of grapefruit',
+  },
+  {
+    id: 'verapamil-grapefruit',
+    drugId: 'verapamil',
+    driving: 'inhibitor',
+    topic: '西柚（CYP3A4）',
+    target: { kind: 'food', foodIds: ['grapefruit', 'grapefruit-juice'] },
+    windowHours: 4,
+    severity: 2,
+    mechanism:
+      '维拉帕米同样经 CYP3A4 代谢，西柚汁可升高其血药浓度。与硝苯地平不同的是它抑制心脏传导，浓度过高时表现为心动过缓、房室传导阻滞，而不只是血压下降。',
+    advice:
+      '服药期间尽量不喝西柚汁。出现明显乏力、心跳变慢或头晕时，先测脉搏；低于 50 次/分且伴不适要联系医生。',
+    evidence: 'label',
+    source: 'Calan（盐酸维拉帕米）标签 · Drug Interactions: Grapefruit juice may increase plasma levels of verapamil',
+  },
+  {
+    id: 'verapamil-alcohol',
+    drugId: 'verapamil',
+    driving: 'concentration',
+    topic: '酒精（血醇升高）',
+    target: { kind: 'nutrient', nutrient: 'alcohol_g', threshold: 15, unit: 'g' },
+    windowHours: 3,
+    severity: 2,
+    mechanism:
+      '这条的方向与大多数规则相反：不是食物影响药，而是药影响酒精。说明书载明维拉帕米可升高血中酒精浓度并延长其作用，叠加后更容易出现面红、头晕、反应变慢。',
+    advice:
+      '服药期间喝酒要比平时更克制，尤其是需要开车或操作机器时；同样一杯酒，感受可能比以前明显。',
+    evidence: 'label',
+    source: 'Calan（盐酸维拉帕米）标签 · Drug Interactions: Alcohol — may increase blood alcohol concentrations and prolong its effects',
+  },
+  {
+    id: 'glyburide-alcohol',
+    drugId: 'glyburide',
+    driving: 'effect',
+    topic: '酒精（低血糖）',
+    target: { kind: 'nutrient', nutrient: 'alcohol_g', threshold: 15, unit: 'g' },
+    windowHours: 4,
+    severity: 2,
+    mechanism:
+      '酒精抑制肝糖异生，而降糖药仍在促胰岛素分泌，两条通路同时压低血糖。格列本脲作用强、半衰期约 10 小时，空腹饮酒时低血糖风险最高，且老年人的心慌、出汗等预警症状常不典型。',
+    advice:
+      '不要空腹喝酒；喝酒那餐要保证有主食。随身带几块糖，出现手抖、冷汗、心跳快时先测血糖再处理。',
+    evidence: 'label',
+    source: 'DiaBeta / 格列本脲标签 · Warnings: Hypoglycemia is more likely… when alcohol is ingested',
+  },
+  {
+    id: 'glimepiride-alcohol',
+    drugId: 'glimepiride',
+    driving: 'effect',
+    topic: '酒精（血糖波动）',
+    target: { kind: 'nutrient', nutrient: 'alcohol_g', threshold: 15, unit: 'g' },
+    windowHours: 4,
+    severity: 2,
+    mechanism:
+      '说明书原文说得很直接：急性与慢性饮酒都可能强化或削弱格列美脲的降糖作用，方向不可预测。也就是说既可能低血糖，也可能血糖反而升高，不能靠「少喝一点」来估算。',
+    advice:
+      '饮酒当天多测一次血糖，别只凭感觉判断。空腹饮酒与连续几天饮酒都要避免。',
+    evidence: 'label',
+    source: 'Amaryl（格列美脲）标签 · 7.1: acute and chronic alcohol intake may potentiate or weaken… in an unpredictable fashion',
   },
 ]
 

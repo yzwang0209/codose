@@ -299,6 +299,27 @@ describe('evaluateDay', () => {
       )
     }
   })
+
+  it('格列本脲 + 一杯红酒 = 注意（低血糖）', () => {
+    // 200g 红酒约 24g 酒精，超过 15g 阈值；服药与晚餐相隔 1 小时，在 4h 窗口内
+    const out = evaluateDay({
+      meals: [meal([['wine', 200]], '19:00')],
+      regimens: [regimen('glyburide', ['18:00'], 2.5)],
+    })
+    expect(out).toHaveLength(1)
+    expect(out[0].ruleId).toBe('glyburide-alcohol')
+    expect(out[0].level).toBe('caution')
+    expect(out[0].severity).toBe(2)
+  })
+
+  it('维拉帕米同服西柚与酒精各触发一条，互不合并', () => {
+    const out = evaluateDay({
+      meals: [meal([['grapefruit', 150], ['wine', 200]], '19:00')],
+      regimens: [regimen('verapamil', ['18:00'], 40)],
+    })
+    const ids = out.map((f) => f.ruleId).sort()
+    expect(ids).toEqual(['verapamil-alcohol', 'verapamil-grapefruit'])
+  })
 })
 
 /* ------------------------------------------------------------------ */

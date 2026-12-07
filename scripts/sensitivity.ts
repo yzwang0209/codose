@@ -141,7 +141,7 @@ const pct = (n: number) => ((n / combos.length) * 100).toFixed(1)
 
 const md = `# 参数敏感性分析
 
-> 由 \`scripts/sensitivity.ts\` 生成，请勿手改。基准：35 条规则 × 5 档暴露 × 5 档时间因子 = ${combos.length} 个组合。
+> 由 \`scripts/sensitivity.ts\` 生成，请勿手改。基准：${RULES.length} 条规则 × 5 档暴露 × 5 档时间因子 = ${combos.length} 个组合。
 
 ## 1. 阈值 ±20%
 

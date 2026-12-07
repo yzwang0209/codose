@@ -1,5 +1,5 @@
 /**
- * 商品药库：18 个中国家庭药箱里的常见制剂。
+ * 商品药库：25 个中国家庭药箱里的常见制剂。
  *
  * 这一层的职责只有一个：**把药盒上的名字翻译成成分**。
  * 它不参与风险计算，只负责让「感冒灵」「芬必得」「络活喜」这类
@@ -229,6 +229,59 @@ export const PRODUCTS: Product[] = [
     ingredients: [{ kind: 'drug', drugId: 'cefuroxime', doseMg: 250 }],
     note: '「头孢配酒，说走就走」说的就是它这一类。',
     source: '西力欣头孢呋辛酯片说明书',
+  },
+  {
+    id: 'adalat-gits',
+    name: '拜新同（硝苯地平控释片）',
+    aliases: ['拜新同', '硝苯地平控释片', 'Adalat GITS'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'nifedipine', doseMg: 30 }],
+    note: '硝苯地平控释片，一天一次。整片吞服，不能掰开或嚼碎。',
+    source: '拜新同（硝苯地平控释片）说明书',
+  },
+  {
+    id: 'nifedipine-ir',
+    name: '心痛定（硝苯地平片）',
+    aliases: ['心痛定', '硝苯地平片'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'nifedipine', doseMg: 10 }],
+    note: '速释片，作用来得快去得也快。舌下含服已被指南不推荐用于降压急救。',
+    source: '硝苯地平片说明书',
+  },
+  {
+    id: 'isoptin',
+    name: '异搏定（盐酸维拉帕米片）',
+    aliases: ['异搏定', '维拉帕米片', 'Isoptin'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'verapamil', doseMg: 40 }],
+    note: '控制心率与心律的药，不能与β受体阻滞剂自行叠加。',
+    source: '异搏定（盐酸维拉帕米片）说明书',
+  },
+  {
+    id: 'daonil',
+    name: '优降糖（格列本脲片）',
+    aliases: ['优降糖', '格列本脲片', 'Daonil'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'glyburide', doseMg: 2.5 }],
+    note: '降糖作用强，低血糖风险在磺脲类里偏高，老年人尤需注意。',
+    source: '优降糖（格列本脲片）说明书',
+  },
+  {
+    id: 'amaryl',
+    name: '亚莫利（格列美脲片）',
+    aliases: ['亚莫利', '格列美脲片', 'Amaryl'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'glimepiride', doseMg: 2 }],
+    note: '一天一次，通常早餐前服。服药期间饮酒会让血糖变得难以预测。',
+    source: '亚莫利（格列美脲片）说明书',
+  },
+  {
+    id: 'wansuping',
+    name: '万苏平（格列美脲片）',
+    aliases: ['万苏平', '格列美脲'],
+    form: '片剂',
+    ingredients: [{ kind: 'drug', drugId: 'glimepiride', doseMg: 2 }],
+    source: '万苏平（格列美脲片）说明书',
   },
 ]
 

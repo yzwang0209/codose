@@ -7,7 +7,7 @@
 ```bash
 npm install
 npm run dev        # http://localhost:5178
-npm test           # 99 个单元测试
+npm test           # 101 个单元测试
 npm run build      # 类型检查 + 打包
 ```
 

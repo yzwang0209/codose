@@ -54,7 +54,7 @@ PK 审计结果见 [`docs/pk-validation.md`](docs/pk-validation.md)：16 条规�
 | 今日 `#/` | 三栏布局：今日用药 / 时间轴 / 冲突列表。三栏在 1200px 以下折叠，移动端收进底部操作条 |
 | 用药 `#/meds` | 搜索商品名/通用名/俗称添加；商品展开成成分；编辑、删除（二次确认）；显示关联规则与「含此成分的常见药」；华法林可看 IWPC 剂量参考 |
 | 一周 `#/week` | 6 个营养素切换（维 K / 钾 / 钙 / 铁 / 酪胺 / 酒精）；7 日曲线 + 基线带、CV / spike、每日风险条 |
-| 关于 `#/about` | 模型说明、数据来源、证据分级、35 条规则全表、免责声明 |
+| 关于 `#/about` | 模型说明、数据来源、证据分级、40 条规则全表、免责声明 |
 
 其他：`⌘K` / `Ctrl+K` 快速加药或加食物；`Esc` 关闭抽屉；冲突卡与时间轴食材联动高亮；`prefers-reduced-motion` 下动效归零。首次打开有 5 步引导（移动端 3 步），可跳过、只弹一次，页脚能重看。
 
@@ -149,8 +149,8 @@ npm run preview   # 在本地预览 dist/ 的效果
 ### 其它脚本
 
 ```bash
-npm test                              # 99 个单元测试
-npx vite-node scripts/coverage.ts     # 生成 docs/coverage.csv（29 × 67 规则覆盖矩阵）
+npm test                              # 101 个单元测试
+npx vite-node scripts/coverage.ts     # 生成 docs/coverage.csv（33 × 67 规则覆盖矩阵）
 npx vite-node scripts/scenarios.ts    # 跑 18 个评估情景
 node scripts/shots.mjs                # 截图（需先 npm run dev）
 ```
@@ -159,10 +159,10 @@ node scripts/shots.mjs                # 截图（需先 npm run dev）
 
 | 维度 | 数量 | 说明 |
 |---|---|---|
-| 药物成分 | 29 | 抗凝、MAOI、他汀、钙通道阻滞剂、抗心律失常、甲状腺、抗菌、降糖、心血管、解热镇痛等；每种都带常见商品名（`aliases`），搜「芬必得」「优甲乐」「络活喜」都能命中 |
-| 常见商品药 | 19 | 感冒灵、泰诺、白加黑、新康泰克、散利痛、维 C 银翘片、芬必得、藿香正气水、复方甘草片、拜阿司匹林、络活喜…… 选中后展开成一条条成分 |
+| 药物成分 | 33 | 抗凝、MAOI、他汀、钙通道阻滞剂、抗心律失常、甲状腺、抗菌、降糖、解热镇痛等；每种都带常见商品名（`aliases`），搜「芬必得」「优甲乐」「拜新同」「优降糖」都能命中 |
+| 常见商品药 | 25 | 感冒灵、泰诺、白加黑、新康泰克、散利痛、维 C 银翘片、芬必得、藿香正气水、复方甘草片、拜阿司匹林、络活喜、拜新同、优降糖、亚莫利…… 选中后展开成一条条成分 |
 | 食物 | 67 | 12 个分组（含谷薯、菌菇）；每 100g 可食部 8 个字段 |
-| 规则 | 35 | 12 个规则族；覆盖 29/29 种药物，无哑弹 |
+| 规则 | 40 | 13 个规则族；覆盖 33/33 种药物，无哑弹 |
 
 > 食物分 12 组。其中米饭、馒头、面条、白粥等主食是后补的——主食的维生素 K 接近 0，但对钾、铁是日积月累的来源；缺了它，用户记不全一餐饭，「按日聚合 → 趋势判断」这条链路就失真了。见 `docs/data-model.md`。
 
@@ -176,15 +176,15 @@ node scripts/shots.mjs                # 截图（需先 npm run dev）
 
 ```
 src/
-├─ data/        drugs.ts(29) · products.ts(19) · foods.ts(67) · rules.ts(35)
+├─ data/        drugs.ts(33) · products.ts(25) · foods.ts(67) · rules.ts(40)
 ├─ lib/         types · evaluate(规则引擎) · nutrientSeries(波动统计) · vitaminK(稳定性文案)
 │               search(商品/通用名统一搜索) · onboarding(引导步骤与迁移) · time · store · router
 ├─ components/  DayTimeline · MealCard · DoseNode · ConflictCard · EvidenceDrawer
 │               FoodPicker · NutrientBars · StabilityChart · RiskSummary · CommandPalette
 │               Onboarding · WarfarinDose · ErrorBoundary · art(手绘插画) · icons
 └─ pages/       Today · Meds · Week · About
-tests/          evaluate(36) · search(9) · onboarding(7) · pk(13) · warfarin(11)
-                store(14) · router(6) · consistency(3)，共 99
+tests/          evaluate(38) · search(9) · onboarding(7) · pk(13) · warfarin(11)
+                store(14) · router(6) · consistency(3)，共 101
 docs/           使用手册 · architecture · data-model · rules · sources · scenarios
                 onboarding(引导设计) · pk-validation(PK 审计) · sensitivity(敏感性)
                 maintenance-notes(维护注意点) · coverage.csv · screenshots · today-print.pdf
